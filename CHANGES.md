@@ -16,3 +16,12 @@
 - Fix: Changed the loop to range(len(items)) to
   include every item.
 - Verification: test_calculate_total_includes_every_item passes.
+
+## Bug 03 - Financial precision
+
+- Location: app/utils.py, calculate_total().
+- Root cause: Floating-point arithmetic introduced
+  precision errors during monetary calculations.
+- Fix: Used Decimal for summation and converted the
+  final result to float for backward compatibility.
+- Verification: Both total calculation tests pass.
