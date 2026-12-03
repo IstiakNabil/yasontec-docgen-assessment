@@ -60,3 +60,12 @@
 - Fix: Changed the default argument to None and created
   a fresh dictionary for each normal request.
 - Verification: Applicant isolation test passes.
+
+## Bug 08 - Filename collision
+
+- Location: app/utils.py, safe_filename().
+- Root cause: ASCII-only sanitization removed Bangla
+  characters, producing identical empty filenames.
+- Fix: Added a fallback filename and UUID-based
+  uniqueness to prevent document overwriting.
+- Verification: Both filename tests pass.

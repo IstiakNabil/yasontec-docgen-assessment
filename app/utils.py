@@ -3,6 +3,7 @@
 import re
 from datetime import datetime
 from decimal import Decimal
+from uuid import uuid4
 
 def calculate_total(items):
     """Return the sum of all item amounts."""
@@ -24,6 +25,7 @@ def format_date(date_string):
 
 
 def safe_filename(applicant_name):
-    """Build a safe .docx file name from the applicant's name."""
+    """Build a safe and unique .docx filename."""
     name = re.sub(r"[^A-Za-z0-9]+", "_", applicant_name).strip("_")
-    return f"{name}.docx"
+    name = name or "application"
+    return f"{name}_{uuid4().hex}.docx"
