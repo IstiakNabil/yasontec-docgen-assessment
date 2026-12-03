@@ -34,3 +34,10 @@
 - Fix: Used the ,.2f format specifier to display
   thousands separators and two decimal places.
 - Verification: Amount formatting test passes.
+
+## Bug 05 - Incorrect date formatting
+
+- Location: app/utils.py, format_date().
+- Root cause: Used %M (minutes) instead of %m (month).
+- Fix: Corrected the date format to %d/%m/%Y.
+- Verification: Date formatting test passes.
