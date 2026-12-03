@@ -50,3 +50,13 @@
 - Fix: Used data.get("address") with an empty string
   fallback before calling strip().
 - Verification: Optional address test passes.
+
+## Bug 07 - Cross-request applicant data leakage
+
+- Location: app/services.py, build_context().
+- Root cause: A mutable dictionary used as a default
+  argument was shared across multiple function calls.
+  Previous applicant remarks could remain in the context.
+- Fix: Changed the default argument to None and created
+  a fresh dictionary for each normal request.
+- Verification: Applicant isolation test passes.
