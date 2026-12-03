@@ -69,3 +69,12 @@
 - Fix: Added a fallback filename and UUID-based
   uniqueness to prevent document overwriting.
 - Verification: Both filename tests pass.
+
+## Bug 09 - Swapped database fields
+
+- Location: app/db.py, save_document().
+- Root cause: The applicant_name and file_path values
+  were supplied in reverse order to the SQL statement.
+- Fix: Corrected the parameter order to match the
+  database columns.
+- Verification: Both existing database tests pass.
