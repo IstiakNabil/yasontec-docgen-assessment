@@ -136,3 +136,19 @@
 - Backward compatibility: Existing clients are not required
   to provide a reference number.
 - Testing: Added tests for provided and missing references.
+
+## Feature 05 - Database migration
+
+- Location: app/db.py, init_db(), save_document()
+  and app/main.py, generate().
+- Implementation: Added the application_date column.
+- Used PRAGMA table_info to detect the old schema.
+- Used ALTER TABLE to upgrade existing databases
+  without deleting records.
+- Backfilled historical dates from created_at.
+- Preserved backward compatibility with existing
+  save_document() calls.
+- Testing: Migrated the supplied legacy database.
+  All six historical records were retained.
+- Added a regression test for data preservation,
+  date backfilling and migration idempotency.

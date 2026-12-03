@@ -15,6 +15,7 @@ def get_connection(db_path=None):
 
 def init_db(db_path=None):
     conn = get_connection(db_path)
+
     conn.execute(
         """
         CREATE TABLE IF NOT EXISTS documents (
@@ -22,25 +23,75 @@ def init_db(db_path=None):
             applicant_name TEXT NOT NULL,
             file_path TEXT NOT NULL,
             total_amount REAL NOT NULL,
-            created_at TEXT NOT NULL
+            created_at TEXT NOT NULL,
+            application_date TEXT
         )
         """
     )
+
+    columns = conn.execute(
+        "PRAGMA table_info(documents)"
+    ).fetchall()
+
+    column_names = [column["name"] for column in columns]
+
+    if "application_date" not in column_names:
+        conn.execute(
+            "ALTER TABLE documents ADD COLUMN application_date TEXT"
+        )
+
+    conn.execute(
+        """
+        UPDATE documents
+        SET application_date = substr(created_at, 1, 10)
+        WHERE application_date IS NULL
+        """
+    )
+
     conn.commit()
     conn.close()
 
 
-def save_document(applicant_name, file_path, total_amount, db_path=None):
+def save_document(
+    applicant_name,
+    file_path,
+    total_amount,
+    db_path=None,
+    application_date=None
+):
     """Insert a record and return its new id."""
+
     conn = get_connection(db_path)
+
+    created_at = datetime.now().isoformat()
+
+    if application_date is None:
+        application_date = created_at[:10]
+
     cur = conn.execute(
-        "INSERT INTO documents (applicant_name, file_path, total_amount, created_at) "
-        "VALUES (?, ?, ?, ?)",
-        (applicant_name, file_path, total_amount, datetime.now().isoformat()),
+        """
+        INSERT INTO documents (
+            applicant_name,
+            file_path,
+            total_amount,
+            created_at,
+            application_date
+        )
+        VALUES (?, ?, ?, ?, ?)
+        """,
+        (
+            applicant_name,
+            file_path,
+            total_amount,
+            created_at,
+            application_date
+        ),
     )
+
     conn.commit()
     new_id = cur.lastrowid
     conn.close()
+
     return new_id
 
 
