@@ -27,6 +27,7 @@ def build_context(data, context=None):
     if data.get("remarks"):
         context["remarks"] = data["remarks"]
     items = []
+    context["currency"] = data.get("currency", "BDT")
     for item in data["items"]:
         new_item = {}
         new_item["description"] = item["description"]

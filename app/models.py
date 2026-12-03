@@ -15,6 +15,7 @@ class ApplicationRequest(BaseModel):
     is_priority: bool = False
     remarks: Optional[str] = None
     items: List[Item] = Field(min_length=1)
+    currency: str = "BDT"
     @field_validator("application_date")
     @classmethod
     def validate_application_date(cls, value):

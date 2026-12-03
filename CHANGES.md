@@ -114,3 +114,14 @@
 - Backward compatibility: Preserved existing field
   names and data types.
 - Testing: Added automated validation tests.
+
+## Feature 02 - Currency support
+
+- Location: app/models.py, app/services.py and Word template.
+- Implementation: Added a currency field with BDT as
+  the default and included currency in the template context.
+- Updated the Word template to display currency beside
+  individual amounts and the total.
+- Backward compatibility: Preserved existing numeric
+  and formatted amount values.
+- Testing: Added default and custom currency tests.
