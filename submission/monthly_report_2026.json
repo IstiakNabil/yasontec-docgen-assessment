@@ -1,0 +1,20 @@
+﻿{
+    "value":  [
+                  {
+                      "month":  "2026-10",
+                      "document_count":  2,
+                      "total_amount":  5800.5
+                  },
+                  {
+                      "month":  "2026-11",
+                      "document_count":  3,
+                      "total_amount":  5100.3
+                  },
+                  {
+                      "month":  "2026-12",
+                      "document_count":  2,
+                      "total_amount":  3240.75
+                  }
+              ],
+    "Count":  3
+}

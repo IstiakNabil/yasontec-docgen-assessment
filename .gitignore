@@ -9,3 +9,5 @@ documents.db
 output/*.docx
 output/*.pdf
 *.zip
+documents.backup.db
+download_test.docx
