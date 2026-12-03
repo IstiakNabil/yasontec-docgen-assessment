@@ -78,3 +78,15 @@
 - Fix: Corrected the parameter order to match the
   database columns.
 - Verification: Both existing database tests pass.
+
+## Bug 10 - SQL injection vulnerability
+
+- Location: app/db.py, search_documents().
+- Root cause: User input was directly interpolated
+  into the SQL query, creating a security vulnerability
+  and breaking searches containing apostrophes.
+- Fix: Replaced string interpolation with a parameterized
+  SQL query.
+- Regression test: Added test_db_security.py to verify
+  correct searching of names containing apostrophes.
+- Verification: All database tests pass.
