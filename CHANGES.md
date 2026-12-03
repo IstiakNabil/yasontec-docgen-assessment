@@ -166,3 +166,13 @@
   totals, document counts and year filtering.
 - Limitation: Reports include months with records only.
   Amounts are aggregated without currency conversion.
+
+  ## Feature 04 - Document download
+
+- Location: app/main.py, download_document().
+- Implementation: Added an endpoint to download
+  generated Word documents using their database IDs.
+- Used FileResponse to return the document.
+- Added HTTP 404 handling for missing records and files.
+- Restricted downloads to DOCX files inside the output
+  directory to prevent unauthorized file access.

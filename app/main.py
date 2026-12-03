@@ -1,10 +1,11 @@
 from typing import Optional
 
-from fastapi import FastAPI
 from fastapi import FastAPI, HTTPException, Query
+from fastapi.responses import FileResponse
+from pathlib import Path
 from app import db
 from app.models import ApplicationRequest
-from app.services import build_context, render_document
+from app.services import build_context, render_document, OUTPUT_DIR
 
 app = FastAPI(title="Application Document Generator")
 
@@ -44,3 +45,31 @@ def documents(name: Optional[str] = None):
 @app.get("/reports/monthly")
 def reports_monthly(year: int = Query(..., ge=1, le=9999)):
     return db.monthly_report(year)
+
+@app.get("/documents/{doc_id}/download")
+def download_document(doc_id: int):
+    record = db.get_document(doc_id)
+
+    if record is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Document not found"
+        )
+
+    file_path = Path(record["file_path"]).resolve()
+
+    if (
+        not file_path.is_relative_to(OUTPUT_DIR.resolve())
+        or file_path.suffix.lower() != ".docx"
+        or not file_path.is_file()
+    ):
+        raise HTTPException(
+            status_code=404,
+            detail="Document file not found"
+        )
+
+    return FileResponse(
+        path=file_path,
+        filename=file_path.name,
+        media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    )
