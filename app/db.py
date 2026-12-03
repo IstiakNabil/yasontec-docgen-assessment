@@ -117,3 +117,23 @@ def get_document(doc_id, db_path=None):
     row = conn.execute("SELECT * FROM documents WHERE id = ?", (doc_id,)).fetchone()
     conn.close()
     return dict(row) if row else None
+
+
+def monthly_report(year, db_path=None):
+    conn = get_connection(db_path)
+
+    query = """
+        SELECT
+            substr(application_date, 1, 7) AS month,
+            COUNT(*) AS document_count,
+            ROUND(SUM(total_amount), 2) AS total_amount
+        FROM documents
+        WHERE substr(application_date, 1, 4) = ?
+        GROUP BY substr(application_date, 1, 7)
+        ORDER BY month
+    """
+
+    rows = conn.execute(query, (str(year),)).fetchall()
+    conn.close()
+
+    return [dict(r) for r in rows]

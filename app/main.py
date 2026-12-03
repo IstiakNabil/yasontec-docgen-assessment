@@ -1,7 +1,7 @@
 from typing import Optional
 
 from fastapi import FastAPI
-
+from fastapi import FastAPI, HTTPException, Query
 from app import db
 from app.models import ApplicationRequest
 from app.services import build_context, render_document
@@ -39,3 +39,8 @@ def documents(name: Optional[str] = None):
     if name:
         return db.search_documents(name)
     return db.list_documents()
+
+
+@app.get("/reports/monthly")
+def reports_monthly(year: int = Query(..., ge=1, le=9999)):
+    return db.monthly_report(year)

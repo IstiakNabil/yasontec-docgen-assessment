@@ -152,3 +152,17 @@
   All six historical records were retained.
 - Added a regression test for data preservation,
   date backfilling and migration idempotency.
+
+  ## Feature 06 - Monthly report
+
+- Location: app/db.py, monthly_report(), and
+  app/main.py, reports_monthly().
+- Implementation: Added monthly document reporting
+  filtered by the requested year.
+- Used SQL GROUP BY, COUNT and SUM for aggregation.
+- Used parameterized SQL to safely filter by year.
+- Added query parameter validation.
+- Testing: Added a regression test for monthly grouping,
+  totals, document counts and year filtering.
+- Limitation: Reports include months with records only.
+  Amounts are aggregated without currency conversion.
