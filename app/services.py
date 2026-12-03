@@ -18,6 +18,9 @@ def build_context(data, context=None):
         context = {}
     # NOTE: written in a hurry by the previous developer
     context["applicant_name"] = data["applicant_name"].strip()
+    context["reference_number"] = (
+    data.get("reference_number") or ""
+    ).strip()
     context["address"] = (data.get("address") or "").strip()
     context["application_date"] = format_date(data["application_date"])
     if data["is_priority"] == True:

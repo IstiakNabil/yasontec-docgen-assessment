@@ -125,3 +125,14 @@
 - Backward compatibility: Preserved existing numeric
   and formatted amount values.
 - Testing: Added default and custom currency tests.
+
+## Feature 03 - Optional reference number
+
+- Location: app/models.py, app/services.py and Word template.
+- Implementation: Added an optional reference_number field
+  and included it in the template context.
+- Used docxtpl paragraph-level conditional tags to remove
+  the entire reference line when no value is provided.
+- Backward compatibility: Existing clients are not required
+  to provide a reference number.
+- Testing: Added tests for provided and missing references.
