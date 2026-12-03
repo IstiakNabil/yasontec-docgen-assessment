@@ -25,3 +25,12 @@
 - Fix: Used Decimal for summation and converted the
   final result to float for backward compatibility.
 - Verification: Both total calculation tests pass.
+
+## Bug 04 - Missing decimal places
+
+- Location: app/utils.py, format_amount().
+- Root cause: Integer conversion removed the fractional
+  portion of monetary amounts.
+- Fix: Used the ,.2f format specifier to display
+  thousands separators and two decimal places.
+- Verification: Amount formatting test passes.
