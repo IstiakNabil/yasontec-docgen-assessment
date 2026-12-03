@@ -41,3 +41,12 @@
 - Root cause: Used %M (minutes) instead of %m (month).
 - Fix: Corrected the date format to %d/%m/%Y.
 - Verification: Date formatting test passes.
+
+## Bug 06 - Optional address crash
+
+- Location: app/services.py, build_context().
+- Root cause: Called strip() on an optional address
+  that could contain None.
+- Fix: Used data.get("address") with an empty string
+  fallback before calling strip().
+- Verification: Optional address test passes.
